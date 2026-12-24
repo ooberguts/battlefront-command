@@ -103,3 +103,28 @@ fn live_gog_server() {
     assert_eq!(before, after);
     assert!(!session::processes(&gog).contains(&pid));
 }
+
+#[test]
+#[ignore = "read-only check of the current host profile and live dedicated server"]
+fn inspect_running_gog() {
+    let dir = PathBuf::from(std::env::var_os("LOCALAPPDATA").unwrap()).join("BattlefrontCommand");
+    let mut manager = Manager::new(dir.join("host.json"), false);
+    assert!(manager.settings.gog());
+    manager
+        .handle(Request {
+            action: "init".into(),
+            config: None,
+            recover: false,
+        })
+        .unwrap();
+    let h = manager
+        .host
+        .as_ref()
+        .expect("Expected a GOG server matching the saved game settings");
+    assert!(h.ready && lan::listening(h.process.id()));
+    println!(
+        "Recognized running GOG server {} and local Steam player {:?}",
+        h.process.id(),
+        manager.client_pid
+    );
+}

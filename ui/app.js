@@ -53,7 +53,7 @@ function rotation(){
 function render(){
  const h=state.host,game=state.game;
  const w=state.waiting;
- const ready=w||(h?.ready?'LAN ports open':h?'Loading map':'Stopped');
+ const ready=state.portConflict?'Ports in use':w||(h?.ready?'LAN ports open':h?'Loading map':'Stopped');
  $('dedicated').hidden=state.player;
  const selected=state.gog?state.gogPath:game;
  const locked=!!(w||h||state.installing||state.updating);
@@ -67,7 +67,8 @@ function render(){
  $('update').disabled=!!(state.checking||state.updating);
  $('update').classList.toggle('available',!!state.newVersion);
  $('update').textContent=state.updating?'Installing…':state.checking?'Checking…':state.newVersion?'Update to '+state.newVersion:'Check for updates';
- $('processes').textContent=w?w+' · Leave the game at the main menu. The server starts automatically.':h?
+ $('processes').classList.toggle('blocked',!!state.portConflict);
+ $('processes').textContent=state.portConflict?'The player opened Multiplayer before the server was ready. Return to the main menu, then restart the server.':w?w+' · Leave the game at the main menu. The server starts automatically.':h?
  ('Server PID '+h.pid+'   /   '+(state.client?'Player PID '+state.client:'Server only')+'   /   '+(h.ready?'Multiplayer → LAN → '+h.name:'Waiting for LAN ports 3657 and 3658…')):
  (state.gog?'GOG runs the dedicated server independently. ':'Steam tracks both processes. ')+(game?'Host & Play opens the Steam player first. Stay at the main menu until the server is ready.':'Server only starts without a local player.');
  const play=view==='play';
@@ -84,7 +85,7 @@ function render(){
   else if(state.gog)primary=button('gog_detect','Find GOG','refresh','primary',busy)+button('server_folder','Browse','folder','',busy);
   else primary+=button('detect','Detect game','refresh');
  }
- if(play)primary=(game?button('play',state.client?'Player open':'Play Battlefront','play','primary',state.scanning||locked||!!state.client):primary)+button('scan',state.scanning?'Searching…':'Find games','refresh','',state.scanning||!!w||!!state.client&&!h);
+ if(play)primary=(game?button('play',state.client?'Player open':'Play Battlefront','play','primary',state.scanning||locked||!!state.client):primary)+button('scan',state.scanning?'Searching…':'Find games','refresh','',state.scanning||!!w||!!state.client&&!h&&!state.gog);
  if(view==='files'&&game)primary=button('open','Open in Steam','box','primary');
  $('actions').innerHTML=primary;
  $('path').textContent=game||'Battlefront 2004 hasn’t been detected.';
@@ -100,9 +101,9 @@ function render(){
  $('scan').hidden=true;
  $('target').textContent=h?.name||target||config.name;
  $('dual').textContent=h?(state.client?'Your player is open. Switch to the game and choose Multiplayer → LAN.':'To play here, stop the server first and select Host & Play.'):'';
- const games=h?.ready?[{name:h.name,ip:'This PC'}]:state.found;
- $('servers').innerHTML=h&&!h.ready?'<p>Waiting for the local server to load…</p>':state.client&&!h?'<p>Battlefront is open. Check Multiplayer → LAN inside the game.</p>':state.scanning?'<p>Looking for a Battlefront game on your LAN…</p>':games.length?games.map((s,i)=>`<div class="game"><div><strong>${esc(s.name)}</strong><small>${esc(s.ip)}</small></div>${s.name===$('target').textContent?'<span class="good">Your game</span>':`<button data-pick="${i}">Use this name</button>`}</div>`).join(''):'<p>No games found. Start the server and check that both PCs are on the same home network.</p>';
- $('scanHint').textContent=state.client?'Stay at the main menu until the host is ready.':state.scanning?'The Play button unlocks when the search finishes.':'Find games before launching. You can also check Multiplayer → LAN inside Battlefront.';
+ const games=h?.ready?[{name:h.name,ip:'This PC · Server ports open'}]:state.found;
+ $('servers').innerHTML=state.portConflict?'<p>Return to the main menu. The Steam player is using both LAN ports. Restart the server from Hosting.</p>':h&&!h.ready?'<p>Waiting for the local server to load…</p>':state.client&&!h?'<p>Battlefront is open. Check Multiplayer → LAN inside the game.</p>':state.scanning?'<p>Looking for a Battlefront game on your LAN…</p>':games.length?games.map((s,i)=>`<div class="game"><div><strong>${esc(s.name)}</strong><small>${esc(s.ip)}</small></div>${s.name===$('target').textContent?'<span class="good">Your game</span>':`<button data-pick="${i}">Use this name</button>`}</div>`).join(''):'<p>No games found. Start the server and check that both PCs are on the same home network.</p>';
+ $('scanHint').textContent=h?.ready?'Local status only. Check Multiplayer → LAN in Battlefront to confirm the game is visible.':state.client?'Stay at the main menu until the host is ready.':state.scanning?'The Play button unlocks when the search finishes.':'Find games before launching. You can also check Multiplayer → LAN inside Battlefront.';
  $('mods').innerHTML=(state.addons||[]).map(a=>`<div>${esc(a)}</div>`).join('');
  $('add').disabled=!game||!!h||state.installing;
  $('add').textContent=state.installing?'Installing…':'Install local map';

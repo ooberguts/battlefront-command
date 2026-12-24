@@ -90,6 +90,8 @@ fn stage(r: &Release, exe: &Path, dir: &Path) -> Result<PathBuf, String> {
         .map_err(|e| e.to_string())?;
     let staged = dir.join("new.exe");
     if !result.status.success() || !staged.is_file() {
+        #[cfg(test)]
+        eprintln!("{}", String::from_utf8_lossy(&result.stderr));
         return Err("Could not download or verify the release. Your app is unchanged. Try the complete ZIP from GitHub Releases.".into());
     }
     Ok(staged)

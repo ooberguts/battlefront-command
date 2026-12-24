@@ -63,7 +63,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         .with_title(if player {
             "Battlefront Play  |  Family LAN"
         } else {
-            "Battlefront Command  |  Classic 2004  •  0.3"
+            concat!(
+                "Battlefront Command  |  Classic 2004  •  ",
+                env!("CARGO_PKG_VERSION")
+            )
         })
         .with_window_icon(Some(tao::window::Icon::from_rgba(
             include_bytes!(concat!(env!("OUT_DIR"), "/icon.rgba")).to_vec(),

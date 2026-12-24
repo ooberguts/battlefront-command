@@ -62,3 +62,4 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--gold);margin:0}.t
 #version{white-space:nowrap}footer{flex-wrap:wrap;gap:10px}
 #update.available{color:var(--ok)}#dual:empty{display:none}
 @media(max-width:840px){header{gap:4px}.brand svg{width:32px}.brand small{letter-spacing:2px}nav button,#guide{padding-inline:7px;gap:5px}}
+#processes.blocked{color:var(--bad);font-weight:600}

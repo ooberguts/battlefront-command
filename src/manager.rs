@@ -218,6 +218,10 @@ impl Manager {
         out["checking"] = json!(self.updater.check.is_some());
         out["updating"] = json!(self.updater.install.is_some());
         out["newVersion"] = json!(self.updater.available.as_ref().map(|r| &r.tag));
+        out["portConflict"] = json!(
+            self.host.as_ref().is_some_and(|h| !h.ready)
+                && self.client_pid.is_some_and(lan::listening)
+        );
         if action != "tick" && !self.player {
             let valid = self.settings.gog_exe();
             out["gog"] = json!(self.settings.gog());
@@ -272,7 +276,7 @@ impl Manager {
             retries,
         });
         self.found.clear();
-        Ok("Started the dedicated process. Checking LAN ports…".into())
+        Ok("Loading the map. Stay at the main menu until both LAN ports open.".into())
     }
     fn attach(&mut self, c: &Config, retries: u8) -> bool {
         let Ok(exe) = self.server_exe() else {
@@ -509,6 +513,10 @@ impl Manager {
                 .into())
             }
             "scan" => {
+                if !self.player && self.host.is_none() && !self.busy() && self.settings.gog() {
+                    let c = self.settings.config.clone();
+                    self.attach(&c, 0);
+                }
                 if self.scan.is_some() {
                     return Err("A LAN search is already running.".into());
                 }
@@ -727,7 +735,7 @@ pub fn monitor(mut m: ResMut<Manager>) {
             let first = ready && !h.ready;
             h.ready = ready;
             Ok(if first {
-                "Battlefront has both LAN ports open."
+                "Server ready. Open Multiplayer → LAN in Battlefront now."
             } else {
                 ""
             }
