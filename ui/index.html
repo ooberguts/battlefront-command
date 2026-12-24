@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Battlefront Command</title><style>/*STYLE*/</style></head>
+<body>
+<header><div class="brand">
+<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="22" cy="22" r="18" stroke-dasharray="25 4" transform="rotate(-5 22 22)"/><path fill="currentColor" stroke="none" d="M22 6 36 32 22 25 8 32ZM22 29l5 3-5 6-5-6z"/></svg>
+<div><strong>BATTLEFRONT</strong><small>CLASSIC &nbsp; / &nbsp; 2004</small></div></div>
+<nav><button data-view="play"><i data-i="play"></i>Play</button><button data-view="host" id="hostTab"><i data-i="server"></i>Hosting</button><button data-view="files"><i data-i="box"></i>Game files</button></nav>
+<button id="guide" class="flat"><i data-i="help"></i>Help</button></header>
+<main>
+<div class="hero">
+<div class="label" id="eyebrow"></div><h1 id="title">Battlefront Command</h1>
+<div class="flex" id="actions"></div>
+</div>
+<div id="notice" role="status" hidden></div>
+<section id="host" hidden>
+<article class="pad provider">
+<div class="bar wrap"><h2>Server copy <b id="edition"></b></h2>
+<div class="flex"><button data-do="server_gog" id="selectGog">GOG</button><button data-do="server_default" id="selectSteam">Steam</button></div></div>
+<p id="source"></p>
+<div id="gogOptions" class="flex wrap"><button data-do="gog_detect"><i data-i="refresh"></i>Find GOG</button><button data-do="server_folder"><i data-i="folder"></i>Browse</button><button data-do="gog_library" class="link">GOG library</button></div>
+<div id="processes"></div></article>
+<div class="grid">
+<div><article>
+<div class="bar"><h2>Map rotation <b id="count"></b></h2><div class="flex"><button id="mix" class="flat"><i data-i="mix"></i>Shuffle</button><button id="addMap"><i data-i="plus"></i>Add maps</button></div></div>
+<div class="row head"><span>#</span><span>Battlefield</span><span>Era</span><span>Our side</span><span></span></div>
+<div id="rotation"></div>
+<div class="foot"><span id="limit"></span><button class="link" id="reset">Restore rotation</button></div>
+</article>
+<article class="pad"><div class="bar"><h2>Session activity</h2><button class="flat" data-do="preview">Launch command</button></div><div id="history"></div></article>
+</div>
+<aside>
+<article class="pad">
+<div class="bar"><h2>Server settings</h2><button id="edit"><i data-i="settings"></i>Edit</button></div>
+<div class="stats" id="stats"></div>
+<div id="family"></div><button id="save" data-do="save" class="wide">Save profile</button>
+</article>
+<article class="pad"><h2>Steam player</h2><p id="path"></p><div class="flex"><button data-do="detect">Detect game</button><button data-do="browse"><i data-i="folder"></i>Browse</button></div></article>
+<article class="pad"><h2>Family launcher</h2><p>Make a player-only copy with your server name for the other PCs.</p><button class="wide" data-do="export"><i data-i="box"></i>Export player folder</button></article>
+</aside>
+</div></section>
+<section id="play" hidden>
+<div class="grid"><article class="pad"><div class="bar"><h2>Games on your network</h2><button data-do="scan" id="scan"><i data-i="refresh"></i>Find games</button></div><div id="servers"></div><p id="scanHint"></p></article>
+<article class="pad"><h2>Join your family</h2><ol><li>Open <strong>Multiplayer</strong>.</li><li>Choose <strong>LAN</strong>, then <strong id="target"></strong>.</li><li>Pick <strong>Rebels</strong> or <strong>Republic</strong> with your family.</li></ol><p>Team choice happens in the game.</p></article></div>
+<p id="dual"></p></section>
+<section id="files" hidden><div class="grid"><article class="pad"><h2>Star Wars Battlefront (Classic, 2004)</h2><p id="gameFolder"></p>
+<div class="flex wrap"><button data-do="detect">Detect game</button><button data-do="browse">Choose folder</button><button data-do="validate">Verify in Steam</button></div>
+<p>Install the Steam game on each player PC. Once the download is complete, choose Detect game.</p>
+<div id="dedicated"><h3>Separate server copy</h3><p>Use a GOG copy for the server and Steam to play on this PC.</p><button data-view="host">Open Hosting</button></div>
+</article><article class="pad"><h2>Custom maps</h2><p>Install the same trusted map folder on each PC. Close the game first.</p><button data-do="add" id="add"><i data-i="plus"></i>Install local map</button><div id="mods"></div></article></div></section>
+<footer><span id="status">Checking game files…</span><div class="flex"><span id="version"></span><button class="link" id="update"><i data-i="refresh"></i>Check for updates</button></div></footer>
+</main>
+<dialog id="modal"><div class="bar"><h2 id="modalTitle"></h2><button class="flat icon" id="close" aria-label="Close"><i data-i="x"></i></button></div><div id="modalBody"></div></dialog>
+<script>/*SCRIPT*/</script></body></html>

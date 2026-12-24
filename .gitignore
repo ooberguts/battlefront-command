@@ -1,0 +1,9 @@
+/target/
+/*.exe
+/*.dll
+/*.bak
+/Battlefront Family/
+/notes/*.log
+/dist/
+/.bf-update-*/
+/notes/*.json
